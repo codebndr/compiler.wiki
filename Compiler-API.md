@@ -19,11 +19,11 @@ and the `files` key would contain:
 
 ### format
 `format` contains the output format you would like to request from the compiler. The valid options are:
-* syntax
-* binary
-* object
-* elf
-* hex
+* `syntax` - performs a syntax check only. used for "Verify".
+* `object` - returns an object file (.o) for your code on success
+* `binary` - returns a base64-encoded binary file for the target device on success
+* `elf` - returns an ELF (.elf) binary file on success
+* `hex` - returns a hex-encoded (.hex) binary file for the target device on success
 
 ### version
 
@@ -31,13 +31,13 @@ and the `files` key would contain:
 
 ### build
 
-last but not least, `build` contains the build parameters for the selected board configuration, which the ones found in the originial boards.txt configuration files under the boardname.build.* parameters. The parameters you need to specify are:
-* `mcu`
-* `f_cpu`
-* `core`
-* `variant`
-* `vid` optional, for Leonardo-like USB-enabled devices
-* `pid` (optional, for Leonardo-like USB-enabled devices)
+last but not least, `build` contains the build parameters for the selected board configuration, which the ones found in the original boards.txt configuration files under the board_name.build.* parameters. The parameters you need to specify are:
+* `mcu` - processor's MCU spec
+* `f_cpu` - processor's clock speed F_CPU spec
+* `core` - Arduino core used for the board
+* `variant` - variant used for the board
+* `vid` - USB VID (optional, for Leonardo-like USB-enabled devices)
+* `pid` - USB VID (optional, for Leonardo-like USB-enabled devices)
 
 ### Example
 
