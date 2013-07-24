@@ -70,4 +70,41 @@ Here's an example of the JSON request for verifying (syntax check) a 2-file sket
 ```
 
 ## Response
-Coming Soon™
+The compiler will respond with a JSON-encoded response, which will contain some of the following keys:
+* `success` - mandatory
+* `output` - used only upon successful compilation (success = true). contains the output in the requested format.
+* `size` - used only on successful compilation. contains the size of the generated binary.
+* `time` - used only on successful compilation __and__ verification. Contains the time it took for the procedure to be completed.
+* `message` - used usually when something went wrong (success = false), to notify the user (i.e. compilation error messages). The message is HTML-encoded, using html `<font>` tags to color-code various errors.
+* `step` - used when something went wrong, used for debugging purposes so that we know at which step the error occurred
+
+### Examples
+
+#### Unsuccessful Verification
+
+```
+{
+   "success":false,
+   "step":4,
+   "message":"<b>hello.ino:4:6: <\/b><b><font style=\"color: red\">error: <\/font><\/b><b>cannot initialize a variable of type 'int' with an lvalue of type 'const char [8]'\n<\/b>        int hello = &quot;ehehehe&quot;;\n<b><font style=\"color: green\">            ^       ~~~~~~~~~\n<\/font><\/b>1 error generated."
+}
+```
+#### Successful Verification
+
+```
+{
+   "success":true,
+   "time":0.54590511322021
+}
+```
+
+#### Successful Compilation
+
+```
+{
+   "success":true,
+   "time":0.65779185295105,
+   "size":"2758",
+   "output":"HUGE STRING HERE WITH BASE64 ENCODING OF BINARY AMMAGAAAAAD!!!!!11111oneoneonecos(0)=="
+}
+```
