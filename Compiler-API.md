@@ -1,3 +1,6 @@
+## Communication
+Coming Soon™
+
 ## Request
 
 There are 4 main keys in the JSON request body:
