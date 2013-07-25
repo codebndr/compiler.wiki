@@ -1,7 +1,5 @@
-## Introduction
 The Compiler acts as a completely RESTful HTTP service. Simply put, code comes in, binary (or error reports) comes out. 
 
-### URLs
 The compiler accepts requests on the following URL:
 > http://the_url_of_your_compiler/authorization_key/API_Version
 
