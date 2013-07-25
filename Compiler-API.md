@@ -1,6 +1,50 @@
-## Communication
-Coming Soon™
+## Introduction
+The Compiler acts as a completely RESTful HTTP service. Simply put, code comes in, binary (or error reports) comes out. 
 
+### URLs
+The compiler accepts requests on the following URL:
+> http://the_url_of_your_compiler/authorization_key/API_Version
+
+Where `authorization_key` is the authorization string you used in your preferences, and `API_Version` is the compiler's API version that you would like to use (currently, only `v1` is supported).
+
+Example:
+> http://localhost/compiler/myAuthKey/v1
+
+### Sending Data
+To test the compiler, open `http://compiler_url/auth_key/API_version` with your browser. You should get this  error.
+
+```json
+{
+   "success":false,
+   "step":0,
+   "message":"Invalid input."
+}
+```
+
+In order to send data to your compiler, you send an HTTP POST request to the compilation URL, and set the JSON request as the POST request's content. For more info on the data format, please see the __Request__ and __Response__ sections.
+
+#### jQuery Example
+```javascript
+$.post("http://compiler_url/auth_key/API_version", REQUEST_DATA, function (RESPONSE_DATA) {
+	//handle response here, RESPONSE_DATA contains the response
+});
+```
+
+#### PHP Example
+```php
+<?php
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, "http://compiler_url/auth_key/API_version");
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+
+curl_setopt($ch, CURLOPT_POST, 1);
+curl_setopt($ch, CURLOPT_POSTFIELDS, $request_data);
+
+$response_data = curl_exec($ch);
+curl_close($ch);
+?>
+```
 ## Request
 
 There are 4 main keys in the JSON request body:
@@ -46,7 +90,7 @@ last but not least, `build` contains the build parameters for the selected board
 
 Here's an example of the JSON request for verifying (syntax check) a 2-file sketch for Arduino UNO.
 
-```JSON
+```json
 {
    "files":[
       {
@@ -82,7 +126,7 @@ The compiler will respond with a JSON-encoded response, which will contain some 
 
 #### Unsuccessful Verification
 
-```
+```json
 {
    "success":false,
    "step":4,
@@ -91,7 +135,7 @@ The compiler will respond with a JSON-encoded response, which will contain some 
 ```
 #### Successful Verification
 
-```
+```json
 {
    "success":true,
    "time":0.54590511322021
@@ -100,7 +144,7 @@ The compiler will respond with a JSON-encoded response, which will contain some 
 
 #### Successful Compilation
 
-```
+```json
 {
    "success":true,
    "time":0.65779185295105,
@@ -108,3 +152,21 @@ The compiler will respond with a JSON-encoded response, which will contain some 
    "output":"HUGE STRING HERE WITH BASE64 ENCODING OF BINARY AMMAGAAAAAD!!!!!11111oneoneonecos(0)=="
 }
 ```
+
+## Misc
+
+### HTTP Monitoring
+The compiler offers a special URL that you can hit to monitor the compiler's status and make sure your servers are healthy. You can check that the compiler is working by hitting the following page:
+
+> http://the_url_of_your_compiler/status
+
+It should respond with the following JSON output:
+
+```json
+{
+   "success":true,
+   "status":"OK"
+}
+```
+
+Notice that you don't need the API key to hit get the compiler's status.
