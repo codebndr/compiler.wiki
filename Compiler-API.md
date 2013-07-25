@@ -33,16 +33,16 @@ $.post("http://compiler_url/auth_key/API_version", REQUEST_DATA, function (RESPO
 #### PHP Example
 ```php
 <?php
-$ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, "http://compiler_url/auth_key/API_version");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+	$ch = curl_init();
+	curl_setopt($ch, CURLOPT_URL, "");
+	curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+	curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
 
-curl_setopt($ch, CURLOPT_POST, 1);
-curl_setopt($ch, CURLOPT_POSTFIELDS, $request_data);
+	curl_setopt($ch, CURLOPT_POST, 1);
+	curl_setopt($ch, CURLOPT_POSTFIELDS, $request_data);
 
-$response_data = curl_exec($ch);
-curl_close($ch);
+	$response_data = curl_exec($ch);
+	curl_close($ch);
 ?>
 ```
 ## Request
