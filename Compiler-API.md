@@ -168,3 +168,18 @@ It should respond with the following JSON output:
 ```
 
 Notice that you don't need the API key to hit get the compiler's status.
+
+### HTTP Testing
+In addition to providing a URL for heartbeat monitoring, the compiler allows you to run some basic tests to assure that compilation works as it should, using some built-in examples of arduino sketches to check for expected behavior.
+
+You can send test requests on the following URL:
+> http://the_url_of_your_compiler/authorization_key/status
+
+And you should get a JSON output, i.e.
+
+```json
+{
+   "success":true,
+   "message":"PHPUnit 3.7.22 by Sebastian Bergmann.\n\nConfiguration read from \/opt\/codebender\/codebender-arduino-compiler\/Symfony\/app\/phpunit.xml.dist\n\n........I\n\nTime: 2 seconds, Memory: 22.00Mb\n\nOK, but incomplete or skipped tests!\nTests: 9, Assertions: 24, Incomplete: 1."
+}
+```
