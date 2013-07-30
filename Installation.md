@@ -33,6 +33,23 @@ You should get the following:
 
 > {""success":true,status":"OK"}
 
+### PHPUnit Setup (optional)
+
+If you want to use PHPUnit to run unit tests on the command line, or using the compiler's testing API (more info on that in the Compiler API page), you'll need to install PHPUnit. In ubuntu 12.04, you'll need to run the following commands.
+
+```
+sudo apt-get install phpunit
+sudo pear upgrade pear
+sudo pear channel-discover pear.phpunit.de
+sudo pear channel-discover components.ez.no
+sudo pear channel-discover pear.symfony-project.com
+sudo pear channel-discover pear.symfony.com
+sudo pear install --alldeps phpunit/PHPunit
+```
+
+Try it out:
+> phpunit --version
+
 ### Enable development mode (Optional)
 If you want to be able to use the development mode and access debug info from Symfony, then open
 
@@ -44,8 +61,15 @@ and comment out these two lines at the beginning of the file
 
 > exit('You are not allowed to access this file. Check '.basename(__FILE__).' for more information.');
 
+
+## Mac OS X Installation Instructions
+
+
+## Extra
+
+### Auto-configuration on Ubuntu 12.04
+The debian package will run symfony's composer configuration script, which will configure Symfony's directory, and will ask you for the necessary configuration parameters for your installation. If you want to completely automate your installation process (i.e. to deploy compilation servers automatically), you'll need to create the necessary parameters.yml file in the Symfony app/config directory (/opt/codebender/codebender-arduino-compiler/Symfony/app/config/parameters.yml) before installing the package.
+
 ### Downloading Arduino Cores
 
 Download the arduino-files sketch from GitHub and put them on the path you provided above (Guide on that coming soon™)
-
-## Mac OS X Installation Instructions
