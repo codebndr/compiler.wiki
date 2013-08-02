@@ -72,8 +72,8 @@ The debian package will run symfony's composer configuration script, which will 
 
 ### Downloading Arduino Cores
 
-You'll need to download the [arduino-core-files](https://github.com/codebendercc/arduino-core-files) project from GitHub and put them on the path you provided above (default is /opt/codebender/codebender-arduino-files). 
+You'll need to download the [arduino-core-files](https://github.com/codebendercc/arduino-core-files) project from GitHub and put them on the path you provided above (default is /opt/codebender/codebender-arduino-core-files). 
 
 After that, you need to change permissions to the directory, so the compiler can create the output files
 
->chmod -R 777 /path/to/compiler
+>chmod -R 777 /path/to/compiler/library/files
