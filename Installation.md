@@ -22,7 +22,7 @@ The system will complain about missing dependencies. That is completely normal. 
 
 > sudo apt-get install -f
 
-During the installation, you will be asked to edit some configs. The only ones that you should need to change are the arduino_core_dir and auth_key. In the first one, enter the folder where you will save your Arduino core files (see Downloading Arduino Cores). In the second one, write a unique string that you will use for authorization.
+During the installation, you will be asked to edit some configs. The only ones that you should need to change are the arduino_core_files_dir, arduino_library_files_dir and auth_key. In the first one, enter the folder where you will save your Arduino core files (see Downloading Arduino Cores and Libs). In the second one, write a unique string that you will use for authorization.
 
 
 That's it! Try out the compiler. Go to
@@ -70,10 +70,11 @@ Coming when it's ready.
 ### Auto-configuration on Ubuntu 12.04
 The debian package will run symfony's composer configuration script, which will configure Symfony's directory, and will ask you for the necessary configuration parameters for your installation. If you want to completely automate your installation process (i.e. to deploy compilation servers automatically), you'll need to create the necessary parameters.yml file in the Symfony app/config directory (/opt/codebender/codebender-arduino-compiler/Symfony/app/config/parameters.yml) before installing the package.
 
-### Downloading Arduino Cores
+### Downloading Arduino Cores and Libs
 
-You'll need to download the [arduino-core-files](https://github.com/codebendercc/arduino-core-files) project from GitHub and put them on the path you provided above (default is /opt/codebender/codebender-arduino-core-files). 
+You'll need to download the [arduino-core-files](https://github.com/codebendercc/arduino-core-files)as well as the [arduino-library-files](https://github.com/codebendercc/arduino-library-files) projects from GitHub and put them on the paths you provided above (default is /opt/codebender/codebender-arduino-core-files and /opt/codebender/codebender-arduino-library-files).
 
 After that, you need to change permissions to the directory, so the compiler can create the output files
 
->chmod -R 777 /path/to/compiler/library/files
+>chmod -R 777 /path/to/arduino/core/files
+>chmod -R 777 /path/to/arduino/library/files
