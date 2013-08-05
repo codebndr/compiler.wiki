@@ -92,10 +92,3 @@ and then
 >unzip master.zip
 
 >sudo cp -r arduino-core-files-master /opt/codebender/codebender-arduino-core-files
-
-
-After that, you need to change permissions to the directory, so the compiler can create the output files
-
->chmod -R 777 /path/to/arduino/core/files
-
->chmod -R 777 /path/to/arduino/library/files
