@@ -47,6 +47,7 @@ $.post("http://compiler_url/auth_key/API_version", REQUEST_DATA, function (RESPO
 
 There are 4 main keys in the JSON request body:
 * files
+* libraries
 * format
 * version
 * build
@@ -61,6 +62,17 @@ For example, to represent a single file named `myfile` and containing the code `
 and the `files` key would contain:
 
 > [{"filename":"myfile","content":"printf(300);"}]
+
+### libraries
+`libraries` contains an array of the libraries used by the sketch, with their corresponding files. Each library is represented as a key-value pair, the key being the name of the library, and the value being an array containing the library's files. In turn, each file is represented as a key-value array itself, with the `filename` key containing the filename and the `content` key containing the code.
+
+For example, to represent a single library named `myfile` and containing the code `printf(300);`, its representation would be:
+
+> {"SPI":[{"filename":"SPI.h","content":"content"},{"filename":"SPI.cpp","content":"content"}]}
+
+and the `libraries` key would contain:
+
+> [{"SPI":[{"filename":"SPI.h","content":"content"},{"filename":"SPI.cpp","content":"content"}]}]
 
 ### format
 `format` contains the output format you would like to request from the compiler. The valid options are:
@@ -97,7 +109,21 @@ Here's an example of the JSON request for verifying (syntax check) a 2-file sket
       },
       {
          "filename":"hello.ino",
-         "content":"void setup()\n{\n\tint bla, blabla = 5;\n}\n\nvoid loop()\n{\n\n}\n"
+         "content":"#include<SPI.h>\nvoid setup()\n{\n\tint bla, blabla = 5;\n}\n\nvoid loop()\n{\n\n}\n"
+      }
+   ],
+   "libraries":[
+      {
+         "SPI":[
+            {
+               "filename":"SPI.h",
+               "content":"content"
+            },
+            {
+               "filename":"SPI.cpp",
+               "content":"content"
+            }
+         ]
       }
    ],
    "format":"syntax",
