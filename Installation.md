@@ -22,7 +22,7 @@ The system will complain about missing dependencies. That is completely normal. 
 
 > sudo apt-get install -f
 
-During the installation, you will be asked to edit some configs. The only ones that you should need to change are the arduino_core_files_dir, arduino_library_files_dir and auth_key. In the first one, enter the folder where you will save your Arduino core files (see Downloading Arduino Cores and Libs). In the second one, write a unique string that you will use for authorization.
+During the installation, you will be asked to edit some configs. The only ones that you should need to change are the arduino_core_files_dir and auth_key. In the first one, enter the folder where you will save your Arduino core files (see Downloading Arduino Cores and Libs). In the second one, write a unique string that you will use for authorization.
 
 
 That's it! Try out the compiler. Go to
@@ -72,22 +72,14 @@ The debian package will run symfony's composer configuration script, which will 
 
 ### Downloading Arduino Cores and Libs
 
-You'll need to download the [arduino-core-files](https://github.com/codebendercc/arduino-core-files)as well as the [arduino-library-files](https://github.com/codebendercc/arduino-library-files) projects from GitHub and put them on the paths you provided above (default is /opt/codebender/codebender-arduino-core-files and /opt/codebender/codebender-arduino-library-files).
+You'll need to download the [arduino-core-files](https://github.com/codebendercc/arduino-core-files) project from GitHub and put them on the paths you provided above (default is /opt/codebender/codebender-arduino-core-files).
 
 To download the files, you can either use git to get the repo, or wget to copy a .zip file containing the files. To do that:
 
 (if you don't have zip/unzip installed)
 >sudo apt-get install unzip 
 and then
->wget https://github.com/codebendercc/arduino-library-files/archive/master.zip
-
->unzip master.zip
-
->sudo cp -r arduino-library-files-master /opt/codebender/codebender-arduino-library-files
-
->rm master.zip
-
->wget https://github.com/codebendercc/arduino-library-files/archive/master.zip
+>wget https://github.com/codebendercc/arduino-core-files/archive/master.zip
 
 >unzip master.zip
 
