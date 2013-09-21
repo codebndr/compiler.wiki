@@ -84,3 +84,7 @@ and then
 >unzip master.zip
 
 >sudo cp -r arduino-core-files-master /opt/codebender/codebender-arduino-core-files
+
+>rm master.zip
+
+>rm -r arduino-core-files-master
