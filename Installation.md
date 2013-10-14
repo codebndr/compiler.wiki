@@ -10,9 +10,9 @@ After installing ubuntu 12.04, first of all you should update your package defin
 
 ### Installation
 
-Download the debian package we have prepared for you
+Download the debian package we have prepared `https://www.dropbox.com/s/iozqyk6w3net0ao/codebender-arduino-compiler_1.0_all.deb`, ie:
 
-> https://www.dropbox.com/s/iozqyk6w3net0ao/codebender-arduino-compiler_1.0_all.deb
+> wget https://www.dropbox.com/s/iozqyk6w3net0ao/codebender-arduino-compiler_1.0_all.deb
 
 Install the package:
 
