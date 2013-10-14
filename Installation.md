@@ -50,6 +50,10 @@ sudo pear install --alldeps phpunit/PHPunit
 Try it out:
 > phpunit --version
 
+Now you should also be able to run:
+
+> http://your_servers_ip_address/compiler/youMustChangeThis/test/
+
 ### Enable development mode (Optional)
 If you want to be able to use the development mode and access debug info from Symfony, then open
 
