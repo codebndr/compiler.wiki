@@ -81,8 +81,10 @@ You'll need to download the [arduino-core-files](https://github.com/codebendercc
 To download the files, you can either use git to get the repo, or wget to copy a .zip file containing the files. To do that:
 
 (if you don't have zip/unzip installed)
->sudo apt-get install unzip 
+>sudo apt-get install unzip
+
 and then
+
 >wget https://github.com/codebendercc/arduino-core-files/archive/master.zip
 
 >unzip master.zip
