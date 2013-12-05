@@ -21,6 +21,11 @@ To test the compiler, open `http://compiler_url/auth_key/API_version` with your 
 
 In order to send data to your compiler, you send an HTTP POST request to the compilation URL, and set the JSON request as the POST request's content. For more info on the data format, please see the __Request__ and __Response__ sections.
 
+#### cURL Example
+```bash
+curl -X POST http://compiler_url/auth_key/API_version --data '{"files":[{"filename":"Blink Example.ino","content":"\/*\n\tBlink\n\tTurns on an LED on for one second, then off for one second, repeatedly.\n\n\tThis example code is in the public domain.\n*\/\n\nvoid setup()\n{\n\t\/\/ initialize the digital pin as an output.\n\t\/\/ Pin 13 has an LED connected on most Arduino boards:\n\tpinMode(13, OUTPUT);\n}\n\nvoid loop()\n{\n\tdigitalWrite(13, HIGH); \/\/ set the LED on\n\tdelay(1000); \/\/ wait for a second\n\tdigitalWrite(13, LOW); \/\/ set the LED off\n\tdelay(1000); \/\/ wait for a second\n}\n"}],"libraries":[],"logging":true,"format":"binary","version":"105","build":{"mcu":"atmega328p","f_cpu":"16000000L","core":"arduino","variant":"standard"}}'
+```
+
 #### jQuery Example
 ```javascript
 $.post("http://compiler_url/auth_key/API_version", REQUEST_DATA, function (RESPONSE_DATA) {
