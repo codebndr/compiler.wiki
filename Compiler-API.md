@@ -75,10 +75,6 @@ For example, to represent a single library named `myfile` and containing the cod
 
 > {"SPI":[{"filename":"SPI.h","content":"content"},{"filename":"SPI.cpp","content":"content"}]}
 
-and the `libraries` key would contain:
-
-> [{"SPI":[{"filename":"SPI.h","content":"content"},{"filename":"SPI.cpp","content":"content"}]}]
-
 ### format
 `format` contains the output format you would like to request from the compiler. The valid options are:
 * `syntax` - performs a syntax check only. used for "Verify".
@@ -117,7 +113,7 @@ Here's an example of the JSON request for verifying (syntax check) a 2-file sket
          "content":"#include<SPI.h>\nvoid setup()\n{\n\tint bla, blabla = 5;\n}\n\nvoid loop()\n{\n\n}\n"
       }
    ],
-   "libraries":[
+   "libraries":
       {
          "SPI":[
             {
@@ -129,8 +125,7 @@ Here's an example of the JSON request for verifying (syntax check) a 2-file sket
                "content":"content"
             }
          ]
-      }
-   ],
+      },
    "format":"syntax",
    "version":"105",
    "build":{
