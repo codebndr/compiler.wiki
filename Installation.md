@@ -65,6 +65,43 @@ and comment out these two lines at the beginning of the file
 
 > exit('You are not allowed to access this file. Check '.basename(__FILE__).' for more information.');
 
+### Auto-completion
+
+There are 2 parameters for the auto-completion project inside Symfony
+(Symfony/app/config/parameters.yml.dist).
+
+```
+autocompleter: "The name of the folder which holds the python script"  
+autocompleter_dir: "The path to the aforementioned folder"
+```
+
+Apart from that, we need to update the PYTHONPATH environment variable for
+the Apache process in order to be able to find the clang bindings and
+the ldconfig search paths in order to be able to load the clang libraries.
+
+For the PYTHONPATH we need the following line in /etc/apache2/envvars:
+
+```
+export PYTHONPATH="/path/to/arduino-core-files/clang/v3_5/bindings/python:$PYTHONPATH"
+```
+
+Reload the apache2 server just to be sure that the environment gets updated:
+
+```
+sudo service apache2 reload
+```
+
+For the clang libraries we have to create a new configuration file at
+/etc/ld.so.conf.d/ and point to the clang libraries directory:
+
+```
+# run as sudo
+echo '/path/to/arduino/core-files/clang/v3_5/lib' > /etc/ld.so.conf.d/clang.conf
+/sbin/ldconfig
+```
+
+That's it! We should be all set to start using the autocompletion!
+
 
 ## Mac OS X Installation Instructions
 Coming when it's ready.
@@ -94,3 +131,4 @@ and then
 >rm master.zip
 
 >rm -r arduino-core-files-master
+
