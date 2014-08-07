@@ -132,3 +132,15 @@ and then
 
 >rm -r arduino-core-files-master
 
+You will also need the [external_cores](https://github.com/codebendercc/external_cores) project from GitHub and put them on the paths you provided above (default is /opt/codebender/external-core-files).
+
+
+>wget https://github.com/codebendercc/external_cores/archive/master.zip
+
+>unzip master.zip
+
+>sudo cp -r external_cores-master /opt/codebender/external-core-files
+
+>rm master.zip
+
+>rm -r external_cores-master
