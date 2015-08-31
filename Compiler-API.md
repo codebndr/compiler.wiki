@@ -209,3 +209,5 @@ And you should get a JSON output, i.e.
    "message":"PHPUnit 3.7.22 by Sebastian Bergmann.\n\nConfiguration read from \/opt\/codebender\/codebender-arduino-compiler\/Symfony\/app\/phpunit.xml.dist\n\n........I\n\nTime: 2 seconds, Memory: 22.00Mb\n\nOK, but incomplete or skipped tests!\nTests: 9, Assertions: 24, Incomplete: 1."
 }
 ```
+### Troubleshooting
+Make sure to run `php app/console cache:clear --env=dev` and `php app/console cache:clear --env=prod` every time you change the `authorizationKey` key from `parameters.yml`
