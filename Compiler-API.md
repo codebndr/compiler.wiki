@@ -1,15 +1,15 @@
 The Compiler acts as a completely RESTful HTTP service. Simply put, code comes in, binary (or error reports) comes out. 
 
 The compiler accepts requests on the following URL:
-> http://the_url_of_your_compiler/authorization_key/API_Version
+> http://the_url_of_your_compiler/authorizationKey/API_Version
 
-Where `authorization_key` is the authorization string you used in your preferences, and `API_Version` is the compiler's API version that you would like to use (currently, only `v1` is supported).
+Where `authorizationKey` is the authorization string you used in your preferences, and `API_Version` is the compiler's API version that you would like to use (currently, only `v1` is supported).
 
 Example:
 > http://localhost/compiler/myAuthKey/v1
 
 ### Sending Data
-To test the compiler, open `http://compiler_url/auth_key/API_version` with your browser. You should get this  error.
+To test the compiler, open `http://compiler_url/authorizationKey/API_version` with your browser. You should get this  error.
 
 ```json
 {
@@ -23,12 +23,12 @@ In order to send data to your compiler, you send an HTTP POST request to the com
 
 #### cURL Example
 ```bash
-curl -X POST http://compiler_url/auth_key/API_version --data '{"files":[{"filename":"Blink Example.ino","content":"\/*\n\tBlink\n\tTurns on an LED on for one second, then off for one second, repeatedly.\n\n\tThis example code is in the public domain.\n*\/\n\nvoid setup()\n{\n\t\/\/ initialize the digital pin as an output.\n\t\/\/ Pin 13 has an LED connected on most Arduino boards:\n\tpinMode(13, OUTPUT);\n}\n\nvoid loop()\n{\n\tdigitalWrite(13, HIGH); \/\/ set the LED on\n\tdelay(1000); \/\/ wait for a second\n\tdigitalWrite(13, LOW); \/\/ set the LED off\n\tdelay(1000); \/\/ wait for a second\n}\n"}],"libraries":[],"logging":true,"format":"binary","version":"105","build":{"mcu":"atmega328p","f_cpu":"16000000L","core":"arduino","variant":"standard"}}'
+curl -X POST http://compiler_url/authorizationKey/API_version --data '{"files":[{"filename":"Blink Example.ino","content":"\/*\n\tBlink\n\tTurns on an LED on for one second, then off for one second, repeatedly.\n\n\tThis example code is in the public domain.\n*\/\n\nvoid setup()\n{\n\t\/\/ initialize the digital pin as an output.\n\t\/\/ Pin 13 has an LED connected on most Arduino boards:\n\tpinMode(13, OUTPUT);\n}\n\nvoid loop()\n{\n\tdigitalWrite(13, HIGH); \/\/ set the LED on\n\tdelay(1000); \/\/ wait for a second\n\tdigitalWrite(13, LOW); \/\/ set the LED off\n\tdelay(1000); \/\/ wait for a second\n}\n"}],"libraries":[],"logging":true,"format":"binary","version":"105","build":{"mcu":"atmega328p","f_cpu":"16000000L","core":"arduino","variant":"standard"}}'
 ```
 
 #### jQuery Example
 ```javascript
-$.post("http://compiler_url/auth_key/API_version", REQUEST_DATA, function (RESPONSE_DATA) {
+$.post("http://compiler_url/authorizationKey/API_version", REQUEST_DATA, function (RESPONSE_DATA) {
 	//handle response here, RESPONSE_DATA contains the response
 });
 ```
@@ -199,7 +199,7 @@ Notice that you don't need the API key to hit get the compiler's status.
 In addition to providing a URL for heartbeat monitoring, the compiler allows you to run some basic tests to assure that compilation works as it should, using some built-in examples of arduino sketches to check for expected behavior.
 
 You can send test requests on the following URL:
-> http://the_url_of_your_compiler/authorization_key/status
+> http://the_url_of_your_compiler/authorizationKey/status
 
 And you should get a JSON output, i.e.
 
