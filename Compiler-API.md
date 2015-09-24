@@ -205,7 +205,7 @@ Notice that you don't need the API key to hit get the compiler's status.
 In addition to providing a URL for heartbeat monitoring, the compiler allows you to run some basic tests to assure that compilation works as it should, using some built-in examples of arduino sketches to check for expected behavior.
 
 You can send test requests on the following URL:
-> http://the_url_of_your_compiler/authorizationKey/status
+> http://the_url_of_your_compiler/status
 
 And you should get a JSON output, i.e.
 
